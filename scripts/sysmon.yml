@@ -1,0 +1,38 @@
+---
+# Installs or updates Sysmon with the lab config on every Windows host.
+- name: Deploy Sysmon
+  hosts: windows
+  gather_facts: false
+  vars:
+    sysmon_dir: C:\Tools\Sysmon
+
+  tasks:
+    - name: Create tools directory
+      ansible.windows.win_file:
+        path: "{{ sysmon_dir }}"
+        state: directory
+
+    - name: Copy Sysmon binary and config
+      ansible.windows.win_copy:
+        src: "files/{{ item }}"
+        dest: "{{ sysmon_dir }}\\{{ item }}"
+      loop:
+        - Sysmon64.exe
+        - sysmonconfig.xml
+
+    - name: Check whether Sysmon is installed
+      ansible.windows.win_service_info:
+        name: Sysmon64
+      register: sysmon_service
+
+    - name: Install Sysmon
+      ansible.windows.win_command: Sysmon64.exe -accepteula -i sysmonconfig.xml
+      args:
+        chdir: "{{ sysmon_dir }}"
+      when: not sysmon_service.exists
+
+    - name: Update Sysmon config
+      ansible.windows.win_command: Sysmon64.exe -c sysmonconfig.xml
+      args:
+        chdir: "{{ sysmon_dir }}"
+      when: sysmon_service.exists
