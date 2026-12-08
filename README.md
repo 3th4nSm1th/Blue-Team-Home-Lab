@@ -1,6 +1,13 @@
 # Blue Team Home Lab
 
-A segmented detection-engineering and incident-response lab built on Proxmox, OPNsense and open-source security tooling. I use it to emulate adversary techniques, detect them on the host and on the wire, and write each exercise up as an incident report.
+A segmented blue team lab built on Proxmox, OPNsense and open-source security tooling. I use it for four kinds of work: detection engineering, purple teaming, threat hunting and incident response.
+
+| Discipline | What I do in the lab | Where it lives |
+| --- | --- | --- |
+| Detection engineering | Write Sigma, Wazuh and Suricata detections, map them to MITRE ATT&CK, and prove each one fires against a real attack | [detections](detections) |
+| Purple teaming | Emulate adversary techniques with Kali, Caldera and Atomic Red Team, then measure what the defenses caught and missed | [purple-team](purple-team) |
+| Threat hunting | Run hypothesis-driven hunts across endpoints and network traffic with Velociraptor, Security Onion and Wazuh | [threat-hunting](threat-hunting) |
+| Incident response | Work incidents end to end, from first alert through scoping, evidence collection, containment and recovery | [incident-response](incident-response) |
 
 ![Architecture](docs/img/architecture.png)
 
@@ -39,7 +46,7 @@ A segmented detection-engineering and incident-response lab built on Proxmox, OP
 | Network telemetry | Security Onion (Zeek, Suricata, full packet capture) fed by a switch mirror port |
 | Adversary emulation | Kali Linux (physical ThinkPad), MITRE Caldera, Atomic Red Team |
 
-## Incident response
+## Incident response workflow
 
 The lab is set up to work an incident end to end, following the NIST SP 800-61 lifecycle: detect, scope, collect evidence, contain, eradicate and recover.
 
