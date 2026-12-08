@@ -20,10 +20,10 @@ A segmented detection-engineering and incident-response lab built on Proxmox, OP
 
 ### Roadmap
 
-- [ ] First detections published in a `detection-engineering` repo
-- [ ] First purple-team exercise written up in a `purple-team-reports` repo
-- [ ] Threat-hunting playbooks and custom Velociraptor artifacts
-- [ ] Incident response playbooks and case write-ups in an `incident-response` repo
+- [ ] First detections in [detections](detections)
+- [ ] First purple-team exercise written up in [purple-team](purple-team)
+- [ ] Threat-hunting playbooks and custom Velociraptor artifacts in [threat-hunting](threat-hunting)
+- [ ] Incident response playbooks and case write-ups in [incident-response](incident-response)
 
 ## What's in the lab
 
@@ -91,9 +91,16 @@ Screenshots from the running lab, grouped by component.
 
 Small helpers I used during the build: [scripts/New-LabForest.ps1](scripts/New-LabForest.ps1) creates the AD forest, and [scripts/sysmon.yml](scripts/sysmon.yml) deploys Sysmon to the Windows hosts.
 
-## Related repositories
+## Repository layout
 
-Detections, purple-team reports, threat hunts and incident response write-ups will each get their own repository as they're published (see the Roadmap above).
+| Folder | What's in it |
+| --- | --- |
+| [docs](docs) | Architecture diagram, hardware inventory, network, design decisions, build log |
+| [detections](detections) | Sigma, Wazuh and Suricata detections mapped to MITRE ATT&CK |
+| [purple-team](purple-team) | Adversary emulation exercises written up as reports |
+| [threat-hunting](threat-hunting) | Hypothesis-driven hunts and custom Velociraptor artifacts |
+| [incident-response](incident-response) | IR playbooks and case write-ups |
+| [scripts](scripts) | Helpers used during the build |
 
 ## Build log
 
